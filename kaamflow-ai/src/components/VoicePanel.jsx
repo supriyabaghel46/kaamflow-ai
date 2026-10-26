@@ -1,16 +1,18 @@
 import { useState } from "react";
+import { Mic } from "lucide-react";
 
 function VoicePanel() {
-  // false = not recording, true = recording
   const [recording, setRecording] = useState(false);
 
   function handleClick() {
-    setRecording(!recording); // flips true to false, false to true
+    setRecording(!recording);
   }
 
   return (
     <div className="voice-panel">
-      <div className="mic-circle">🎤</div>
+      <div className="mic-circle">
+        <Mic size={28} color="white" />
+      </div>
 
       <div className="voice-content">
         <h3>Add Repair Job with Voice (Hindi / Hinglish)</h3>
@@ -26,7 +28,8 @@ function VoicePanel() {
             className={recording ? "record-btn stop" : "record-btn"}
             onClick={handleClick}
           >
-            🎤 {recording ? "Stop Recording" : "Start Recording"}
+            <Mic size={20} />
+            {recording ? "Stop Recording" : "Start Recording"}
           </button>
         </div>
       </div>

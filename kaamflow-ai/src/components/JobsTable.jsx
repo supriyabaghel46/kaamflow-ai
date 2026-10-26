@@ -1,3 +1,4 @@
+import { Smartphone, MoreHorizontal } from "lucide-react";
 function JobsTable() {
     // Sample data. Later this can come from a backend.
     const jobs = [
@@ -100,7 +101,12 @@ function JobsTable() {
                     <br />
                     <small>{job.phone}</small>
                   </td>
-                  <td>📱 {job.device}</td>
+                  <td>
+                    <span className="device-cell">
+                        <Smartphone size={18} />
+                        {job.device}
+                    </span>
+                  </td>
                   <td>
                     {job.issue}
                     <br />
@@ -120,7 +126,9 @@ function JobsTable() {
                   </td>
                   <td>{job.due}</td>
                   <td>
-                    <button className="dots-btn">•••</button>
+                  <button className="dots-btn">
+                      <MoreHorizontal size={18} />
+                  </button>
                   </td>
                 </tr>
               ))}

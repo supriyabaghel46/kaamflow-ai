@@ -2,9 +2,10 @@ import { useState } from "react";
 import "./App.css";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
-import StatCard from "./components/StatCard"; 
-import JobsTable from "./components/JobsTable"; 
-import VoicePanel from "./components/VoicePanel"; 
+import StatCard from "./components/StatCard";
+import JobsTable from "./components/JobsTable";
+import VoicePanel from "./components/VoicePanel";
+import { ClipboardList, Settings, CheckCircle, IndianRupee } from "lucide-react";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,9 +20,10 @@ function App() {
         <div className="content">
           <h1>Welcome back, Shivam!</h1>
           <p>Here's what's happening in your repair shop today.</p>
+
           <div className="stats-grid">
             <StatCard
-              icon="📋"
+              icon={<ClipboardList size={24} />}
               title="Total Jobs"
               value="24"
               badge="↑ 12%"
@@ -29,7 +31,7 @@ function App() {
               color="blue"
             />
             <StatCard
-              icon="⚙️"
+              icon={<Settings size={24} />}
               title="In Progress"
               value="8"
               badge="33%"
@@ -37,7 +39,7 @@ function App() {
               color="yellow"
             />
             <StatCard
-              icon="✅"
+              icon={<CheckCircle size={24} />}
               title="Ready for Pickup"
               value="10"
               badge="42%"
@@ -45,7 +47,7 @@ function App() {
               color="green"
             />
             <StatCard
-              icon="₹"
+              icon={<IndianRupee size={24} />}
               title="Pending Payments"
               value="₹ 12,500"
               badge="25%"
@@ -53,9 +55,9 @@ function App() {
               color="red"
             />
           </div>
-          {/* voice panel will go here (Step 5) */}
-          {<VoicePanel /> }
-          {<JobsTable /> }
+
+          <VoicePanel />
+          <JobsTable />
         </div>
       </div>
     </div>

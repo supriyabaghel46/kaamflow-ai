@@ -34,11 +34,13 @@
 }
 
 .sidebar li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 12px;
   border-radius: 8px;
   cursor: pointer;
 }
-
 .sidebar li:hover {
   background: #1b3470;
 }
@@ -53,17 +55,32 @@
 }
 
 
-.topbar input {
+.search-box {
   flex: 1;
   max-width: 480px;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   background: #eef1f7;
+  border-radius: 10px;
+  padding: 0 16px;
+  color: #6b7280;
 }
 
-.avatar {
+.search-box input {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+}
+
+.bell {
   margin-left: auto;
+  color: #4b5563;
+}
+.avatar {
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -78,6 +95,7 @@
 /* hidden on laptop, shown on phone */
 .menu-btn {
   display: none;
+  color: #1a2340;
   font-size: 22px;
   background: none;
   border: none;
@@ -228,7 +246,7 @@ td small.red-text { color: #dc2626; }
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: #1e63e9;
+  background: #0856f2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -263,7 +281,7 @@ td small.red-text { color: #dc2626; }
 }
 
 .record-btn {
-  background: #1e63e9;
+  background: #0856f2;
   color: white;
   border: none;
   padding: 18px 28px;
@@ -275,6 +293,31 @@ td small.red-text { color: #dc2626; }
 
 .record-btn.stop {
   background: #dc2626;
+}
+/* ---------- Icon helpers ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dots-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 /* ================== RESPONSIVE ================== */
 
