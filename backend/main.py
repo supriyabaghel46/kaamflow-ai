@@ -17,14 +17,17 @@ import os
 import re
 import sqlite3
 import time
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timedelta
 from typing import Iterator, Optional
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 DB_PATH = os.getenv("KAAMFLOW_DB", os.path.join(os.path.dirname(__file__), "kaamflow.db"))
 
@@ -450,7 +453,15 @@ class PaymentCreate(BaseModel):
     amount: float = Field(gt=0)
 
 
-app = FastAPI(title="KaamFlow AI API", version="0.1.0")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    init_db()
+    with get_db() as conn:
+        seed_demo(conn)
+    yield
+
+
+app = FastAPI(title="KaamFlow AI API", version="0.1.0", lifespan=lifespan)
 
 @app.middleware("http")
 async def require_auth(request: Request, call_next):
@@ -479,13 +490,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-@app.on_event("startup")
-def on_startup() -> None:
-    init_db()
-    with get_db() as conn:
-        seed_demo(conn)
 
 
 @app.get("/api/health")

@@ -34,8 +34,9 @@ username: shivam
 password: kaamflow123
 ```
 
-Override them (and the signing secret) with environment variables — see
-`.env.example`. Change `KAAMFLOW_SECRET` and the password before deploying.
+Override them (and the signing secret) with environment variables — copy
+`.env.example` to `.env` (it is loaded automatically) or export them. Change
+`KAAMFLOW_SECRET` and the password before deploying.
 
 ```bash
 curl -X POST http://127.0.0.1:8000/api/auth/login \
