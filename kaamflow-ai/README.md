@@ -1,16 +1,38 @@
-# React + Vite
+# KaamFlow AI — frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite dashboard for the KaamFlow AI repair-shop app. It talks to the
+FastAPI backend in `../backend` through Vite's `/api` proxy.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # start the dev server (http://localhost:5173)
+npm run build    # production build into dist/
+npm run preview  # preview the production build
+npm run lint     # run ESLint
+```
 
-## React Compiler
+## Configuration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+By default the app calls `/api/...` on the same origin, which Vite proxies to
+`http://127.0.0.1:8000` during development.
 
-## Expanding the ESLint configuration
+If the API is hosted somewhere else, create a `.env` file:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+VITE_API_URL=https://your-api.example.com
+```
+
+and rebuild. See `.env.example`.
+
+## Main files
+
+- `src/App.jsx` — page layout, auth state and shared job data
+- `src/api.js` — fetch wrapper, token handling and API calls
+- `src/components/JobsTable.jsx` — job form, table and payment actions
+- `src/components/VoicePanel.jsx` — speech capture and auto-fill
+- `src/components/LoginCard.jsx` — owner login
+- `src/App.css` — styles
+
+See the root `README.md` for full setup instructions.

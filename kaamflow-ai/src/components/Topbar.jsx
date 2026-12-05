@@ -9,7 +9,12 @@ function Topbar(props) {
 
       <div className="search-box">
         <Search size={18} />
-        <input type="text" placeholder="Search jobs, customers or devices..." />
+        <input
+          type="text"
+          placeholder="Search jobs, customers or devices..."
+          value={props.searchText}
+          onChange={(event) => props.onSearchChange(event.target.value)}
+        />
       </div>
 
       <Bell size={22} className="bell" />

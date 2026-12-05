@@ -12,14 +12,6 @@
 .content {
   padding: 24px;
 }
-.voice-panel {
-  flex-direction: column;
-}
-
-.voice-row {
-  flex-direction: column;
-  align-items: stretch;
-}
 /* ---------- Sidebar ---------- */
 .sidebar {
   width: 260px;
@@ -42,6 +34,10 @@
   cursor: pointer;
 }
 .sidebar li:hover {
+  background: #1b3470;
+}
+
+.sidebar li.active {
   background: #1b3470;
 }
 
@@ -187,6 +183,173 @@
   font-size: 14px;
 }
 
+.filter-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  border: 1px solid #dbe2ea;
+  background: white;
+  color: #4b5563;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.filter-tab.active {
+  background: #1e63e9;
+  color: white;
+  border-color: #1e63e9;
+}
+
+.add-job-form {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.add-job-form h4 {
+  margin-bottom: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.form-grid input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.add-job-btn {
+  background: #1e63e9;
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cancel-btn {
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.payment-box {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.payment-box input {
+  width: 110px;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.payment-box .add-job-btn,
+.payment-box .cancel-btn {
+  padding: 8px 10px;
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.voice-notice {
+  color: #0f766e;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* ---------- Login ---------- */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f2554;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #0f2554;
+}
+
+.login-brand h2,
+.login-brand p {
+  margin: 0;
+}
+
+.login-brand p {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.login-card input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.login-card .add-job-btn {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.login-card .add-job-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-hint {
+  text-align: center;
+  margin: 0;
+}
+
 table {
   width: 100%;
   min-width: 800px; /* below this width, the wrapper scrolls instead of squishing */
@@ -221,6 +384,7 @@ td small {
 .status.in-progress { background: #fff0c2; color: #a16207; }
 .status.ready { background: #d6f5df; color: #15803d; }
 .status.pending { background: #ffdada; color: #dc2626; }
+.status.delivered { background: #e0e7ff; color: #3730a3; }
 
 td small.green-text { color: #15803d; }
 td small.red-text { color: #dc2626; }
@@ -294,6 +458,65 @@ td small.red-text { color: #dc2626; }
 .record-btn.stop {
   background: #dc2626;
 }
+
+.voice-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.use-text-btn {
+  background: white;
+  color: #0856f2;
+  border: 1px solid #0856f2;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.voice-status {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.customers-subtitle {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.coming-soon {
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+.payments-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.payment-summary-item {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.payment-summary-item p {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.settings-list {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: #374151;
+}
 /* ---------- Icon helpers ---------- */
 .logo {
   display: flex;
@@ -355,11 +578,28 @@ td small.red-text { color: #dc2626; }
   .topbar {
     padding: 12px 16px;
   }
+
+  .voice-panel {
+    flex-direction: column;
+  }
+
+  .voice-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* Small phone: 1 card per row */
 @media (max-width: 480px) {
   .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
     grid-template-columns: 1fr;
   }
 }
