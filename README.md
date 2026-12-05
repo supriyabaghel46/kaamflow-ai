@@ -45,7 +45,7 @@ backend is FastAPI with a small SQLite database.
 
 ## Run locally
 
-Requirements: Python 3.10+ and Node.js 18+.
+Requirements: Python 3.10+ and Node.js 20.19+ (or 22.12+).
 
 ```bash
 # 1. Backend setup (first time only)
@@ -94,7 +94,8 @@ API URL (see `kaamflow-ai/.env.example`) and rebuild.
 
 ## Configuration
 
-Backend settings are environment variables (see `backend/.env.example`):
+Backend settings are environment variables. Copy `backend/.env.example` to
+`backend/.env` (loaded automatically) or export them:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
