@@ -18,7 +18,7 @@ import re
 import sqlite3
 import time
 from contextlib import asynccontextmanager, contextmanager
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Iterator, Optional
 
 from dotenv import load_dotenv
@@ -126,7 +126,7 @@ def seed_demo(conn: sqlite3.Connection, force: bool = False) -> None:
             INSERT INTO jobs (id, name, phone, device, issue, fix, status, amount, paid, due, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (*job, datetime.utcnow().isoformat()),
+            (*job, utc_now_iso()),
         )
 
 
@@ -142,6 +142,10 @@ def next_job_id(conn: sqlite3.Connection) -> str:
 
 def row_to_job(row: sqlite3.Row) -> dict:
     return dict(row)
+
+
+def utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
 
 # --- Voice parsing ----------------------------------------------------------
@@ -494,7 +498,7 @@ app.add_middleware(
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "time": datetime.utcnow().isoformat()}
+    return {"status": "ok", "time": utc_now_iso()}
 
 
 @app.post("/api/auth/login")
@@ -594,7 +598,7 @@ def create_job(job: JobCreate) -> dict:
                 job.amount,
                 job.paid,
                 job.due,
-                datetime.utcnow().isoformat(),
+                utc_now_iso(),
             ),
         )
         row = conn.execute("SELECT * FROM jobs WHERE id = ?", (job_id,)).fetchone()

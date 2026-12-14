@@ -63,5 +63,12 @@ curl -X POST http://127.0.0.1:8000/api/auth/login \
 | GET | `/api/stats` | Dashboard totals |
 | POST | `/api/reset-demo` | Replace all jobs with demo data |
 
+## Tests
+
+```bash
+cd backend
+./venv/bin/python -m pytest -q
+```
+
 CORS is enabled for any localhost/127.0.0.1 port. In local development the
 frontend calls the API through Vite's `/api` proxy, so CORS is not needed.
