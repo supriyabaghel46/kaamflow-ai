@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: kaamflow-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: KAAMFLOW_USERNAME
+        sync: false
+      - key: KAAMFLOW_PASSWORD
+        sync: false
+      - key: KAAMFLOW_SECRET
+        generateValue: true
+      # Set this to your deployed frontend URL, e.g. https://kaamflow.vercel.app
+      - key: KAAMFLOW_CORS_ORIGINS
+        sync: false

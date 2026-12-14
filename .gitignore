@@ -18,3 +18,7 @@ __pycache__/
 .vscode/
 .idea/
 *.log
+
+# Hosting CLI state
+.vercel/
+.netlify/

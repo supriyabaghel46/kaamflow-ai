@@ -483,13 +483,20 @@ async def require_auth(request: Request, call_next):
 
 
 # Added after the auth middleware so CORS headers are applied to 401 responses too.
+LOCAL_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:4173",
+]
+EXTRA_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("KAAMFLOW_CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:4173",
-    ],
+    allow_origins=[*LOCAL_ORIGINS, *EXTRA_ORIGINS],
     allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
     allow_methods=["*"],
     allow_headers=["*"],

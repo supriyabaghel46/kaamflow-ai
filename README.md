@@ -104,6 +104,7 @@ Backend settings are environment variables. Copy `backend/.env.example` to
 | `KAAMFLOW_SECRET` | dev value | Token signing secret — **change this** |
 | `KAAMFLOW_TOKEN_TTL` | `43200` | Token lifetime in seconds |
 | `KAAMFLOW_DB` | `backend/kaamflow.db` | SQLite file path |
+| `KAAMFLOW_CORS_ORIGINS` | empty | Extra allowed frontend origins (comma-separated) |
 | `OPENAI_API_KEY` | empty | Optional, improves voice parsing |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model used when the key is set |
 
@@ -134,3 +135,8 @@ All `/api/*` routes except `/api/health` and `/api/auth/login` need an
 - The SQLite database is created automatically on first start and is ignored by git.
 - The default credentials and secret are for local development only.
 - Voice input uses the browser's Speech Recognition API, so it works best in Chrome.
+
+## Deployment
+
+See [`DEPLOY.md`](DEPLOY.md) for a free deployment on Render (backend) and
+Vercel (frontend), including the environment variables to set.
